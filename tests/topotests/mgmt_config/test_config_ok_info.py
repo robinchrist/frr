@@ -8,12 +8,14 @@
 
 """
 Test that backend informational messages are returned to the frontend on commit.
-Tests both the edit reply path (mgmt edit) and the commit reply path (CLI command).
+frr-test-config is model-driven: both tests commit in the MD-CLI, one an
+edit of a data tree, one a path line.
 """
 import os
 
 import pytest
 from lib.common_config import retry
+from lib.mgmt_edit import vtysh_lines
 from lib.topogen import Topogen
 
 pytestmark = [pytest.mark.mgmtd]
@@ -63,17 +65,17 @@ def _start_be_client(r1):
 
 def _check_info_output(out, client_name, value):
     """Verify the output contains info message from backend."""
-    assert "Configuration applied with notes:" in out, (
-        f"Expected 'Configuration applied with notes:' in output, got: {out!r}"
-    )
-    assert f"{client_name}:" in out, (
-        f"Expected '{client_name}:' in output, got: {out!r}"
-    )
+    assert (
+        "Configuration applied with notes:" in out
+    ), f"Expected 'Configuration applied with notes:' in output, got: {out!r}"
+    assert (
+        f"{client_name}:" in out
+    ), f"Expected '{client_name}:' in output, got: {out!r}"
     assert value in out, f"Expected '{value}' in output, got: {out!r}"
 
 
 def test_edit_reply_info(tgen):
-    """Test info messages via the edit reply path (mgmt edit command)."""
+    """Test info messages on the commit of an edit of the MD-CLI."""
     if tgen.routers_have_failure():
         pytest.skip(tgen.errors)
 
@@ -83,9 +85,17 @@ def test_edit_reply_info(tgen):
     try:
         xpath = "/frr-test-config:frr-test-config"
         data = '{"frr-test-config:frr-test-config":{"test-value":"edit-test"}}'
-        out = r1.net.cmd_raises(
-            f"vtysh -c 'conf term' -c 'mgmt edit replace {xpath} lock commit {data}'"
+        status, out = vtysh_lines(
+            r1,
+            [
+                "/!md-cli",
+                "edit-config exclusive",
+                f"edit replace {xpath} {data}",
+                "commit",
+                "quit-config",
+            ],
         )
+        assert status == 0, out
     finally:
         p.kill()
 
@@ -93,7 +103,7 @@ def test_edit_reply_info(tgen):
 
 
 def test_commit_reply_info(tgen):
-    """Test info messages via the commit reply path (CLI config command)."""
+    """Test info messages on the commit of a path line of the MD-CLI."""
     if tgen.routers_have_failure():
         pytest.skip(tgen.errors)
 
@@ -101,7 +111,17 @@ def test_commit_reply_info(tgen):
     p = _start_be_client(r1)
 
     try:
-        out = r1.vtysh_cmd("conf\nmgmt test-config-value commit-test")
+        status, out = vtysh_lines(
+            r1,
+            [
+                "/!md-cli",
+                "edit-config exclusive",
+                "/configure frr-test-config test-value commit-test",
+                "commit",
+                "quit-config",
+            ],
+        )
+        assert status == 0, out
     finally:
         p.kill()
 
