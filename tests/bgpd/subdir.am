@@ -247,6 +247,7 @@ tests_bgpd_test_bgp_instance_cli_SOURCES = \
 	tests/bgpd/test_bgp_instance_cli_b.c \
 	tests/bgpd/test_bgp_instance_cli_b.h \
 	tests/bgpd/test_bgp_instance_cli_c.c \
+	tests/bgpd/test_bgp_instance_cli_c.h \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_instance_cli.py \
