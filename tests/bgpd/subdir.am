@@ -243,6 +243,7 @@ tests_bgpd_test_bgp_instance_cli_SOURCES = \
 	tests/bgpd/test_bgp_instance_cli_a.c \
 	tests/bgpd/test_bgp_instance_cli_a.h \
 	tests/bgpd/test_bgp_instance_cli_b.c \
+	tests/bgpd/test_bgp_instance_cli_b.h \
 	tests/bgpd/test_bgp_instance_cli_c.c \
 	# end
 EXTRA_DIST += \
