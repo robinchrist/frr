@@ -195,12 +195,36 @@ endif
 tests_bgpd_test_bgp_instance_cli_CFLAGS = $(TESTS_CFLAGS)
 tests_bgpd_test_bgp_instance_cli_CPPFLAGS = $(TESTS_CPPFLAGS)
 tests_bgpd_test_bgp_instance_cli_LDADD = $(BGP_TEST_LDADD)
-# the stand-ins of the test take the place of what the commands call out to
+# The stand-ins of the test take the place of what the commands call out to.
+# The frame's are here, each group of case files has a list of its own
+# below, so that two groups never add a line at the same place. A function
+# is wrapped by one of the four lists only.
 tests_bgpd_test_bgp_instance_cli_LDFLAGS = $(AM_LDFLAGS) \
 	-Wl,--wrap=bgp_recalculate_all_bestpaths \
 	-Wl,--wrap=bgp_zebra_stale_timer_update \
 	-Wl,--wrap=peer_notify_config_change \
+	-Wl,--wrap=event_cancel \
+	$(test_bgp_instance_cli_wraps_a) \
+	$(test_bgp_instance_cli_wraps_b) \
+	$(test_bgp_instance_cli_wraps_c) \
 	# end
+
+# the stand-ins of test_bgp_instance_cli_a.c
+test_bgp_instance_cli_wraps_a = \
+	# end
+
+
+
+# the stand-ins of test_bgp_instance_cli_b.c
+test_bgp_instance_cli_wraps_b = \
+	# end
+
+
+
+# the stand-ins of test_bgp_instance_cli_c.c
+test_bgp_instance_cli_wraps_c = \
+	# end
+
 tests_bgpd_test_bgp_instance_cli_SOURCES = \
 	tests/bgpd/test_bgp_instance_cli.c \
 	tests/bgpd/test_bgp_instance_cli.h \
