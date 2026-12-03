@@ -18,3 +18,9 @@ for length in MESSAGES:
 TestBgpInstanceCfgRulesF.okfail("shutdown message check: no message")
 for length in MESSAGES:
     TestBgpInstanceCfgRulesF.okfail("shutdown message check: %d bytes" % length)
+
+TestBgpInstanceCfgRulesF.okfail("default instance rule: one to use")
+TestBgpInstanceCfgRulesF.okfail("default instance rule: none to use")
+TestBgpInstanceCfgRulesF.okfail("local MAC check: a default instance")
+TestBgpInstanceCfgRulesF.okfail("local MAC check: a hidden default instance")
+TestBgpInstanceCfgRulesF.okfail("local MAC check: no default instance")
