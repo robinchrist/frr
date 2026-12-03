@@ -224,6 +224,11 @@ test_bgp_instance_cli_wraps_a = \
 
 # the stand-ins of test_bgp_instance_cli_b.c
 test_bgp_instance_cli_wraps_b = \
+	-Wl,--wrap=bgp_capability_send \
+	-Wl,--wrap=bgp_zebra_announce_table \
+	-Wl,--wrap=bgp_static_redo_import_check \
+	-Wl,--wrap=bgp_shutdown_enable \
+	-Wl,--wrap=bgp_conditional_adv_period_set \
 	# end
 
 
