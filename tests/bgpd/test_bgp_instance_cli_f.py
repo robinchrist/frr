@@ -111,3 +111,19 @@ for command in INTERFACE:
         TestBgpInstanceCliF.okfail(
             "%s, the interface is %s, no BGP data" % (command, link)
         )
+
+# The shutdown message of an instance: its bytes, and in how many words.
+MESSAGES = [
+    "255 bytes in one word",
+    "255 bytes in two words",
+    "256 bytes in one word",
+    "256 bytes in two words",
+    "300 bytes in one word",
+]
+
+for instance in ["", ", vrf RED"]:
+    for message in MESSAGES:
+        for start in STARTS:
+            TestBgpInstanceCliF.okfail(
+                "bgp shutdown message, %s%s, %s" % (message, instance, start)
+            )
