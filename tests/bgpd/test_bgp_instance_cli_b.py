@@ -81,3 +81,5 @@ for instance in ["", ", vrf RED"]:
             TestBgpInstanceCliB.okfail(
                 "%s, %s%s, %s" % (MESSAGE, message, instance, start)
             )
+
+TestBgpInstanceCliB.okfail("no %s 100, peers wait, the default period" % CONDADV)
