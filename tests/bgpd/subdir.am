@@ -355,6 +355,7 @@ tests_bgpd_test_bgp_cfg_stored_SOURCES = \
 	tests/bgpd/test_bgp_cfg_stored_d.c \
 	tests/bgpd/test_bgp_cfg_stored_e.c \
 	tests/bgpd/test_bgp_cfg_stored_f.c \
+	tests/bgpd/test_bgp_instance_cli_f.h \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_cfg_stored.py \

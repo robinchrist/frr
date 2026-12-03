@@ -171,9 +171,8 @@ TABLES = {
     # The message shuts the instance down. Given again it meets an
     # instance that is shut down already. `no bgp shutdown` belongs to
     # another group and is here to get back. 255 bytes is the longest
-    # message. One more is refused, and the refusal keeps the memory of
-    # the message until bgpd ends, which fails the leak check at the end
-    # of a module: no table gives it.
+    # message. One more is refused: that row is in the table of group f,
+    # which came with the fix of the memory the refusal used to keep.
     "shutdown_message": both(
         [
             MESSAGE + " going down",
