@@ -204,6 +204,9 @@ int main(int argc, char **argv)
 	instance_cfg_rules_cases_a();
 	instance_cfg_rules_cases_b();
 	instance_cfg_rules_cases_c();
+	instance_cfg_rules_cases_d();
+	instance_cfg_rules_cases_e();
+	instance_cfg_rules_cases_f();
 
 	return failed;
 }

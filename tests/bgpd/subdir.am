@@ -198,15 +198,19 @@ tests_bgpd_test_bgp_instance_cli_LDADD = $(BGP_TEST_LDADD)
 # The stand-ins of the test take the place of what the commands call out to.
 # The frame's are here, each group of case files has a list of its own
 # below, so that two groups never add a line at the same place. A function
-# is wrapped by one of the four lists only.
+# is wrapped by one list only. Group c has no stand-in of its own.
 tests_bgpd_test_bgp_instance_cli_LDFLAGS = $(AM_LDFLAGS) \
 	-Wl,--wrap=bgp_recalculate_all_bestpaths \
 	-Wl,--wrap=bgp_zebra_stale_timer_update \
 	-Wl,--wrap=peer_notify_config_change \
 	-Wl,--wrap=event_cancel \
+	-Wl,--wrap=peer_clear_soft \
+	-Wl,--wrap=bgp_zebra_send_capabilities \
 	$(test_bgp_instance_cli_wraps_a) \
 	$(test_bgp_instance_cli_wraps_b) \
-	$(test_bgp_instance_cli_wraps_c) \
+	$(test_bgp_instance_cli_wraps_d) \
+	$(test_bgp_instance_cli_wraps_e) \
+	$(test_bgp_instance_cli_wraps_f) \
 	# end
 
 # the stand-ins of test_bgp_instance_cli_a.c
@@ -233,10 +237,20 @@ test_bgp_instance_cli_wraps_b = \
 
 
 
-# the stand-ins of test_bgp_instance_cli_c.c
-test_bgp_instance_cli_wraps_c = \
-	-Wl,--wrap=peer_clear_soft \
-	-Wl,--wrap=bgp_zebra_send_capabilities \
+# the stand-ins of test_bgp_instance_cli_d.c
+test_bgp_instance_cli_wraps_d = \
+	# end
+
+
+
+# the stand-ins of test_bgp_instance_cli_e.c
+test_bgp_instance_cli_wraps_e = \
+	# end
+
+
+
+# the stand-ins of test_bgp_instance_cli_f.c
+test_bgp_instance_cli_wraps_f = \
 	# end
 
 tests_bgpd_test_bgp_instance_cli_SOURCES = \
@@ -247,13 +261,21 @@ tests_bgpd_test_bgp_instance_cli_SOURCES = \
 	tests/bgpd/test_bgp_instance_cli_b.c \
 	tests/bgpd/test_bgp_instance_cli_b.h \
 	tests/bgpd/test_bgp_instance_cli_c.c \
-	tests/bgpd/test_bgp_instance_cli_c.h \
+	tests/bgpd/test_bgp_instance_cli_d.c \
+	tests/bgpd/test_bgp_instance_cli_d.h \
+	tests/bgpd/test_bgp_instance_cli_e.c \
+	tests/bgpd/test_bgp_instance_cli_e.h \
+	tests/bgpd/test_bgp_instance_cli_f.c \
+	tests/bgpd/test_bgp_instance_cli_f.h \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_instance_cli.py \
 	tests/bgpd/test_bgp_instance_cli_a.py \
 	tests/bgpd/test_bgp_instance_cli_b.py \
 	tests/bgpd/test_bgp_instance_cli_c.py \
+	tests/bgpd/test_bgp_instance_cli_d.py \
+	tests/bgpd/test_bgp_instance_cli_e.py \
+	tests/bgpd/test_bgp_instance_cli_f.py \
 	# end
 
 if BGPD
@@ -284,10 +306,16 @@ tests_bgpd_test_bgp_instance_cfg_rules_SOURCES = \
 	tests/bgpd/test_bgp_instance_cfg_rules_a.c \
 	tests/bgpd/test_bgp_instance_cfg_rules_b.c \
 	tests/bgpd/test_bgp_instance_cfg_rules_c.c \
+	tests/bgpd/test_bgp_instance_cfg_rules_d.c \
+	tests/bgpd/test_bgp_instance_cfg_rules_e.c \
+	tests/bgpd/test_bgp_instance_cfg_rules_f.c \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_instance_cfg_rules.py \
 	tests/bgpd/test_bgp_instance_cfg_rules_a.py \
 	tests/bgpd/test_bgp_instance_cfg_rules_b.py \
 	tests/bgpd/test_bgp_instance_cfg_rules_c.py \
+	tests/bgpd/test_bgp_instance_cfg_rules_d.py \
+	tests/bgpd/test_bgp_instance_cfg_rules_e.py \
+	tests/bgpd/test_bgp_instance_cfg_rules_f.py \
 	# end

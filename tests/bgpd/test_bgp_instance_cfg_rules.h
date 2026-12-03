@@ -50,5 +50,8 @@ extern void rules_list_restore(struct list *list, const struct rules_list_shape 
 extern void instance_cfg_rules_cases_a(void);
 extern void instance_cfg_rules_cases_b(void);
 extern void instance_cfg_rules_cases_c(void);
+extern void instance_cfg_rules_cases_d(void);
+extern void instance_cfg_rules_cases_e(void);
+extern void instance_cfg_rules_cases_f(void);
 
 #endif /* _FRR_TEST_BGP_INSTANCE_CFG_RULES_H */
