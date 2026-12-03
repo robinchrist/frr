@@ -274,6 +274,7 @@ test_bgp_instance_cli_wraps_d = \
 
 # the stand-ins of test_bgp_instance_cli_e.c
 test_bgp_instance_cli_wraps_e = \
+	-Wl,--wrap=update_group_announce_rrclients \
 	# end
 
 
