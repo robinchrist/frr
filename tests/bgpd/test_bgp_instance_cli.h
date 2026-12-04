@@ -195,5 +195,6 @@ extern void instance_cli_cases_c(struct bgp *bgp, struct bgp *red);
 extern void instance_cli_cases_d(struct bgp *bgp, struct bgp *red);
 extern void instance_cli_cases_e(struct bgp *bgp, struct bgp *red);
 extern void instance_cli_cases_f(struct bgp *bgp, struct bgp *red);
+extern void instance_cli_cases_g(struct bgp *bgp, struct bgp *red);
 
 #endif /* _FRR_TEST_BGP_INSTANCE_CLI_H */

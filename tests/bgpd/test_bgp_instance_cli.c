@@ -1651,6 +1651,7 @@ int main(void)
 	instance_cli_cases_d(bgp, red);
 	instance_cli_cases_e(bgp, red);
 	instance_cli_cases_f(bgp, red);
+	instance_cli_cases_g(bgp, red);
 
 	cli_process_shutdown();
 	return failed;
