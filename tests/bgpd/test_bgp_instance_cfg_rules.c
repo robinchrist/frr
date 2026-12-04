@@ -213,6 +213,7 @@ int main(int argc, char **argv)
 	instance_cfg_rules_cases_d();
 	instance_cfg_rules_cases_e();
 	instance_cfg_rules_cases_f();
+	instance_cfg_rules_cases_g();
 
 	return failed;
 }

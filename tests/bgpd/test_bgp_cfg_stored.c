@@ -249,6 +249,7 @@ int main(int argc, char **argv)
 	cfg_stored_cases_d();
 	cfg_stored_cases_e();
 	cfg_stored_cases_f();
+	cfg_stored_cases_g();
 
 	return failed;
 }

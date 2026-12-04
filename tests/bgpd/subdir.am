@@ -359,6 +359,7 @@ tests_bgpd_test_bgp_cfg_stored_LDFLAGS = $(AM_LDFLAGS) \
 	$(test_bgp_cfg_stored_wraps_d) \
 	$(test_bgp_cfg_stored_wraps_e) \
 	$(test_bgp_cfg_stored_wraps_f) \
+	$(test_bgp_cfg_stored_wraps_g) \
 	# end
 
 # the stand-ins of test_bgp_cfg_stored_d.c
@@ -380,19 +381,29 @@ test_bgp_cfg_stored_wraps_f = \
 	-Wl,--wrap=bgp_evpn_local_macip_del \
 	# end
 
+# the stand-ins of test_bgp_cfg_stored_g.c
+test_bgp_cfg_stored_wraps_g = \
+	-Wl,--wrap=bgp_delete \
+	-Wl,--wrap=bgp_lookup_by_as_name_type \
+	-Wl,--wrap=bgp_get_vty \
+	# end
+
 tests_bgpd_test_bgp_cfg_stored_SOURCES = \
 	tests/bgpd/test_bgp_cfg_stored.c \
 	tests/bgpd/test_bgp_cfg_stored.h \
 	tests/bgpd/test_bgp_cfg_stored_d.c \
 	tests/bgpd/test_bgp_cfg_stored_e.c \
 	tests/bgpd/test_bgp_cfg_stored_f.c \
+	tests/bgpd/test_bgp_cfg_stored_g.c \
 	tests/bgpd/test_bgp_instance_cli_f.h \
+	tests/bgpd/test_bgp_instance_cli_g.h \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_cfg_stored.py \
 	tests/bgpd/test_bgp_cfg_stored_d.py \
 	tests/bgpd/test_bgp_cfg_stored_e.py \
 	tests/bgpd/test_bgp_cfg_stored_f.py \
+	tests/bgpd/test_bgp_cfg_stored_g.py \
 	# end
 
 if BGPD
@@ -410,6 +421,7 @@ tests_bgpd_test_bgp_instance_cfg_rules_SOURCES = \
 	tests/bgpd/test_bgp_instance_cfg_rules_d.c \
 	tests/bgpd/test_bgp_instance_cfg_rules_e.c \
 	tests/bgpd/test_bgp_instance_cfg_rules_f.c \
+	tests/bgpd/test_bgp_instance_cfg_rules_g.c \
 	# end
 EXTRA_DIST += \
 	tests/bgpd/test_bgp_instance_cfg_rules.py \
@@ -419,4 +431,5 @@ EXTRA_DIST += \
 	tests/bgpd/test_bgp_instance_cfg_rules_d.py \
 	tests/bgpd/test_bgp_instance_cfg_rules_e.py \
 	tests/bgpd/test_bgp_instance_cfg_rules_f.py \
+	tests/bgpd/test_bgp_instance_cfg_rules_g.py \
 	# end

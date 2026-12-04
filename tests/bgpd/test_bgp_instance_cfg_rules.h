@@ -57,5 +57,6 @@ extern void instance_cfg_rules_cases_c(void);
 extern void instance_cfg_rules_cases_d(void);
 extern void instance_cfg_rules_cases_e(void);
 extern void instance_cfg_rules_cases_f(void);
+extern void instance_cfg_rules_cases_g(void);
 
 #endif /* _FRR_TEST_BGP_INSTANCE_CFG_RULES_H */

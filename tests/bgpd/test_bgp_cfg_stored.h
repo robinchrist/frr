@@ -38,5 +38,6 @@ extern void stored_end(void);
 extern void cfg_stored_cases_d(void);
 extern void cfg_stored_cases_e(void);
 extern void cfg_stored_cases_f(void);
+extern void cfg_stored_cases_g(void);
 
 #endif /* _FRR_TEST_BGP_CFG_STORED_H */
